@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo Lalílu's — Alimentação Coletiva Empresarial</title>
+  <meta name="description" content="Refeições equilibradas, seguras e saborosas para o dia a dia da sua empresa. Quentinhas e self-service com qualidade e segurança alimentar." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Grupo Lalílu's — Alimentação Coletiva Empresarial" />
+  <meta property="og:description" content="Refeições equilibradas, seguras e saborosas para o dia a dia da sua empresa. Quentinhas e self-service com qualidade e segurança alimentar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./Quentinha 2.jpeg" />
+
+  <!-- Preconnect para Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Lenis smooth scroll via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Grupo Lalílu's",
+    "description": "Alimentação coletiva empresarial com quentinhas e self-service.",
+    "servesCuisine": "Brazilian",
+    "url": "https://grupolalilus.com.br"
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — :root
+       Regra 60/30/10: creme/branco (60%) · marrom (30%) · dourado (10%)
+    ============================================================ */
+    :root {
+      /* Marca */
+      --gold:         #D4A017;
+      --gold-light:   #E8B833;
+      --amber:        #C8860D;
+      --brown:        #7A4A1E;
+      --brown-dark:   #5C3514;
+      --ink:          #3A2A18;
+      --cream:        #FAF6EF;
+      --cream-2:      #F3EBDD;
+      --white:        #FFFFFF;
+
+      /* Tipografia */
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* Raios */
+      --radius-sm:    8px;
+      --radius-md:    16px;
+      --radius-lg:    24px;
+      --radius-pill:  100px;
+
+      /* Sombras */
+      --shadow-sm:    0 2px 12px rgba(58,42,24,.06);
+      --shadow-md:    0 8px 32px rgba(58,42,24,.10);
+      --shadow-lg:    0 20px 60px rgba(58,42,24,.14);
+      --shadow-gold:  0 4px 24px rgba(212,160,23,.25);
+
+      /* Espaçamento base (8px grid) */
+      --space-xs:  8px;
+      --space-sm:  16px;
+      --space-md:  24px;
+      --space-lg:  40px;
+      --space-xl:  64px;
+      --space-2xl: 96px;
+
+      /* Section padding vertical */
+      --section-py: clamp(4rem, 10vw, 8rem);
+
+      /* Container */
+      --container:  1240px;
+      --gap:        clamp(1rem, 3vw, 2rem);
+
+      /* Transições */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in:  cubic-bezier(0.7, 0, 0.84, 0);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ============================================================
+       ARABESCO — padrão de assinatura (SVG tileável inline via data-URI)
+       Aplicado em seções escuras com 4% opacidade
+    ============================================================ */
+    .arabesco-bg {
+      position: relative;
+    }
+    .arabesco-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23FAF6EF' stroke-width='0.8' stroke-opacity='0.22'%3E%3Crect x='10' y='10' width='60' height='60' rx='4'/%3E%3Crect x='20' y='20' width='40' height='40' rx='2'/%3E%3Cline x1='10' y1='40' x2='0' y2='40'/%3E%3Cline x1='70' y1='40' x2='80' y2='40'/%3E%3Cline x1='40' y1='10' x2='40' y2='0'/%3E%3Cline x1='40' y1='70' x2='40' y2='80'/%3E%3Cpath d='M10 10 L20 20 M70 10 L60 20 M10 70 L20 60 M70 70 L60 60'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='70' cy='10' r='3'/%3E%3Ccircle cx='10' cy='70' r='3'/%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      opacity: 1;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       CONTAINER & LAYOUT
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    /* ============================================================
+       TIPOGRAFIA
+    ============================================================ */
+    .display-1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--brown-dark);
+    }
+    .display-2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--brown-dark);
+    }
+    .display-3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--brown-dark);
+    }
+    .overline {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    em { font-style: italic; }
+
+    /* ============================================================
+       BOTÕES
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 220ms var(--ease-out);
+      border: 2px solid transparent;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Primário — WhatsApp */
+    .btn-primary {
+      background: var(--gold);
+      color: var(--brown-dark);
+      border-color: var(--gold);
+    }
+    .btn-primary:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* Secundário — outline */
+    .btn-secondary {
+      background: transparent;
+      color: var(--brown-dark);
+      border-color: var(--brown-dark);
+    }
+    .btn-secondary:hover {
+      background: var(--brown-dark);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* Secundário claro (para fundos escuros) */
+    .btn-outline-light {
+      background: transparent;
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+    .btn-outline-light:hover {
+      background: var(--cream);
+      color: var(--brown-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       ÍCONE WHATSAPP SVG
+    ============================================================ */
+    .icon-whatsapp {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       NAVBAR — 6.0
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: background 300ms var(--ease-out), box-shadow 300ms var(--ease-out), padding 300ms var(--ease-out);
+    }
+    #navbar.scrolled {
+      background: rgba(250,246,239,.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(58,42,24,.08), var(--shadow-sm);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2rem);
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brown-dark);
+      opacity: 0.8;
+      transition: opacity 200ms;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 250ms var(--ease-out);
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta { margin-left: var(--space-sm); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      z-index: 1001;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brown-dark);
+      border-radius: 2px;
+      transition: all 300ms var(--ease-out);
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+    }
+    .nav-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .nav-drawer a {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      letter-spacing: -0.02em;
+    }
+    .nav-drawer a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO — 6.1
+    ============================================================ */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      background: var(--brown-dark);
+      position: relative;
+      overflow: hidden;
+      padding-top: 100px;
+    }
+
+    /* Arabesco no hero */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23FAF6EF' stroke-width='0.8' stroke-opacity='0.12'%3E%3Crect x='10' y='10' width='60' height='60' rx='4'/%3E%3Crect x='20' y='20' width='40' height='40' rx='2'/%3E%3Cline x1='10' y1='40' x2='0' y2='40'/%3E%3Cline x1='70' y1='40' x2='80' y2='40'/%3E%3Cline x1='40' y1='10' x2='40' y2='0'/%3E%3Cline x1='40' y1='70' x2='40' y2='80'/%3E%3Cpath d='M10 10 L20 20 M70 10 L60 20 M10 70 L20 60 M70 70 L60 60'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='70' cy='10' r='3'/%3E%3Ccircle cx='10' cy='70' r='3'/%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Gradiente sutil no hero */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 65% 50%, rgba(212,160,23,.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding: clamp(3rem, 8vw, 6rem) 0;
+    }
+
+    .hero-text { max-width: 560px; }
+
+    .hero-overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+    .hero-overline span {
+      display: inline-block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+    .hero-headline em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.7;
+      color: rgba(250,246,239,.75);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      opacity: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+    }
+
+    .hero-microproofs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      opacity: 0;
+    }
+    .microproof-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      color: rgba(250,246,239,.65);
+      font-weight: 500;
+    }
+    .microproof-item svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Coluna da imagem do hero */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      opacity: 0;
+    }
+
+    .hero-img-main {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-img-secondary {
+      position: absolute;
+      bottom: -24px;
+      left: -40px;
+      width: 55%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid var(--brown-dark);
+      z-index: 3;
+    }
+    .hero-img-secondary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Badge flutuante */
+    .hero-badge {
+      position: absolute;
+      top: 32px;
+      right: -16px;
+      background: var(--gold);
+      color: var(--brown-dark);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: var(--shadow-gold);
+      z-index: 4;
+    }
+
+    /* ============================================================
+       FAIXA DE CREDIBILIDADE — 6.2
+    ============================================================ */
+    #credibilidade {
+      background: var(--white);
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(122,74,30,.08);
+    }
+    .credibilidade-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem 3rem;
+    }
+    .cred-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brown);
+      letter-spacing: 0.02em;
+    }
+    .cred-item svg { color: var(--gold); flex-shrink: 0; }
+    .cred-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(122,74,30,.2);
+    }
+
+    /* ============================================================
+       SEÇÃO GENÉRICA — padrão de padding/fundo
+    ============================================================ */
+    .section {
+      padding: var(--section-py) 0;
+    }
+    .section-cream { background: var(--cream); }
+    .section-cream-2 { background: var(--cream-2); }
+    .section-white { background: var(--white); }
+    .section-dark {
+      background: var(--brown-dark);
+      color: var(--cream);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(3rem, 6vw, 5rem);
+    }
+    .section-header .overline { margin-bottom: 1rem; display: block; }
+    .section-header p {
+      margin-top: 1rem;
+      font-size: 1.0625rem;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+    .section-dark .section-header p { opacity: 0.7; color: var(--cream); }
+    .section-dark .display-2 { color: var(--cream); }
+
+    /* ============================================================
+       SERVIÇOS — 6.3
+    ============================================================ */
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .servico-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out);
+      display: flex;
+      flex-direction: column;
+    }
+    .servico-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-6px);
+    }
+    .servico-card:hover .servico-img img {
+      transform: scale(1.05);
+    }
+
+    .servico-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .servico-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms var(--ease-out);
+    }
+
+    .servico-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .servico-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+    .servico-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .servico-body p {
+      font-size: 0.9375rem;
+      color: var(--ink);
+      opacity: 0.75;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    /* ============================================================
+       REFEIÇÕES DO DIA — 6.4
+    ============================================================ */
+    .refeicoes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .refeicao-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out);
+    }
+    .refeicao-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .refeicao-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--gold);
+    }
+    .refeicao-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .refeicao-card p {
+      font-size: 0.875rem;
+      color: var(--ink);
+      opacity: 0.65;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       COMO FUNCIONA — 6.5
+    ============================================================ */
+    .processo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    /* Linha conectora */
+    .processo-connector {
+      position: absolute;
+      top: 56px;
+      left: calc(16.66% + 40px);
+      right: calc(16.66% + 40px);
+      height: 2px;
+      background: var(--cream-2);
+      z-index: 0;
+    }
+    .processo-connector-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--amber));
+      transition: width 1s var(--ease-out);
+    }
+    .processo-connector-fill.animated { width: 100%; }
+
+    .processo-step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .processo-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid var(--cream-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      transition: border-color 300ms, background 300ms;
+    }
+    .processo-step:hover .processo-num {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .processo-step:hover .processo-num-label { color: var(--brown-dark); }
+    .processo-num-label {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      transition: color 300ms;
+    }
+
+    .processo-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .processo-step p {
+      font-size: 0.9375rem;
+      color: var(--ink);
+      opacity: 0.7;
+      max-width: 260px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       GALERIA — 6.6
+    ============================================================ */
+    .galeria-filters {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .galeria-filter-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--cream-2);
+      background: transparent;
+      color: var(--brown);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 220ms var(--ease-out);
+    }
+    .galeria-filter-btn:hover,
+    .galeria-filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--brown-dark);
+    }
+    .galeria-filter-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .galeria-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--cream-2);
+      transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+    }
+    .galeria-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .galeria-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms var(--ease-out);
+    }
+    .galeria-item:hover img { transform: scale(1.06); }
+    .galeria-item.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: absolute;
+      visibility: hidden;
+    }
+
+    .galeria-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(92,53,20,.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 300ms;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    .galeria-item:hover .galeria-overlay { opacity: 1; }
+    .galeria-overlay-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28,18,8,.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90svh;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      height: auto;
+      max-height: 85svh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      background: rgba(250,246,239,.15);
+      border: 1px solid rgba(250,246,239,.2);
+      color: var(--cream);
+      cursor: pointer;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 200ms;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover { background: rgba(250,246,239,.28); }
+    .lightbox-close { top: -16px; right: -16px; }
+    .lightbox-prev { left: -56px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: -56px; top: 50%; transform: translateY(-50%); }
+    .lightbox-close:focus-visible,
+    .lightbox-prev:focus-visible,
+    .lightbox-next:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      margin-top: 1rem;
+      color: rgba(250,246,239,.6);
+      font-size: 0.875rem;
+    }
+
+    /* ============================================================
+       DIFERENCIAIS — 6.7
+    ============================================================ */
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .diferencial-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out);
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .diferencial-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .diferencial-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .diferencial-body h4 {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .diferencial-body p {
+      font-size: 0.9375rem;
+      color: var(--ink);
+      opacity: 0.7;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       CALCULADORA — 6.8
+    ============================================================ */
+    #calculadora {
+      background: var(--brown-dark);
+      color: var(--cream);
+    }
+
+    .calc-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .calc-inputs { display: flex; flex-direction: column; gap: 2rem; }
+
+    .calc-group label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(250,246,239,.6);
+      margin-bottom: 0.875rem;
+    }
+
+    /* Segmented controls */
+    .seg-control {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(250,246,239,.2);
+      background: transparent;
+      color: rgba(250,246,239,.7);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 200ms var(--ease-out);
+    }
+    .seg-btn:hover {
+      border-color: rgba(250,246,239,.5);
+      color: var(--cream);
+    }
+    .seg-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--brown-dark);
+    }
+    .seg-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    /* Checkboxes refeições */
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.625rem;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(250,246,239,.15);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(250,246,239,.75);
+      transition: all 200ms var(--ease-out);
+      user-select: none;
+    }
+    .check-label:hover { border-color: rgba(250,246,239,.4); color: var(--cream); }
+    .check-label input[type="checkbox"] { display: none; }
+    .check-label.checked {
+      background: rgba(212,160,23,.15);
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+    .check-label.checked .check-box { background: var(--gold); border-color: var(--gold); }
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(250,246,239,.3);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 200ms;
+    }
+
+    /* Slider */
+    .range-wrapper {
+      position: relative;
+    }
+    .range-values {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: rgba(250,246,239,.4);
+      margin-bottom: 0.5rem;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(250,246,239,.15);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 0 4px rgba(212,160,23,.2);
+      transition: box-shadow 200ms;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 8px rgba(212,160,23,.2);
+    }
+    .range-current {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 0.5rem;
+    }
+
+    /* Card resultado */
+    .calc-result {
+      background: rgba(250,246,239,.06);
+      border: 1px solid rgba(250,246,239,.12);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: sticky;
+      top: 120px;
+    }
+
+    .calc-result-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: rgba(250,246,239,.6);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .calc-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-label {
+      font-size: 0.875rem;
+      color: rgba(250,246,239,.55);
+      margin-bottom: 2rem;
+    }
+
+    .calc-porte-label {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .porte-pequeno { background: rgba(212,160,23,.15); color: var(--gold-light); }
+    .porte-medio { background: rgba(200,134,13,.2); color: #EBAB3A; }
+    .porte-grande { background: rgba(212,160,23,.25); color: var(--gold-light); }
+
+    .calc-microcopy {
+      font-size: 0.8125rem;
+      color: rgba(250,246,239,.4);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      border-top: 1px solid rgba(250,246,239,.08);
+      padding-top: 1.25rem;
+    }
+
+    .calc-summary {
+      font-size: 0.875rem;
+      color: rgba(250,246,239,.6);
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+      padding: 1rem;
+      background: rgba(250,246,239,.04);
+      border-radius: var(--radius-sm);
+    }
+    .calc-summary strong { color: var(--cream); }
+
+    /* ============================================================
+       DEPOIMENTOS — 6.9
+    ============================================================ */
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .depoimento-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: box-shadow 300ms, transform 300ms;
+    }
+    .depoimento-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .depoimento-aspas {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      line-height: 0.5;
+      color: var(--gold);
+      opacity: 0.6;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .depoimento-texto {
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--ink);
+      opacity: 0.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .depoimento-autor {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+    .depoimento-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+    .depoimento-nome {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--brown-dark);
+    }
+    .depoimento-cargo {
+      font-size: 0.8125rem;
+      color: var(--ink);
+      opacity: 0.55;
+    }
+
+    /* ============================================================
+       FAQ — 6.10
+    ============================================================ */
+    .faq-list { max-width: 780px; margin: 0 auto; }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(58,42,24,.1);
+    }
+    .faq-item:first-child { border-top: 1px solid rgba(58,42,24,.1); }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.375rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      transition: color 200ms;
+    }
+    .faq-question:hover { color: var(--amber); }
+    .faq-question:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      transition: background 200ms, transform 300ms var(--ease-out);
+    }
+    .faq-question[aria-expanded="true"] .faq-icon {
+      background: var(--gold);
+      color: var(--brown-dark);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 400ms var(--ease-out), padding 400ms var(--ease-out);
+    }
+    .faq-answer.open { max-height: 400px; }
+    .faq-answer-inner {
+      padding-bottom: 1.375rem;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      opacity: 0.75;
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       CTA FINAL + FORMULÁRIO — 6.11
+    ============================================================ */
+    #contato {
+      background: var(--brown-dark);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Arabesco no CTA final */
+    #contato::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23FAF6EF' stroke-width='0.8' stroke-opacity='0.10'%3E%3Crect x='10' y='10' width='60' height='60' rx='4'/%3E%3Crect x='20' y='20' width='40' height='40' rx='2'/%3E%3Cline x1='10' y1='40' x2='0' y2='40'/%3E%3Cline x1='70' y1='40' x2='80' y2='40'/%3E%3Cline x1='40' y1='10' x2='40' y2='0'/%3E%3Cline x1='40' y1='70' x2='40' y2='80'/%3E%3Cpath d='M10 10 L20 20 M70 10 L60 20 M10 70 L20 60 M70 70 L60 60'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='70' cy='10' r='3'/%3E%3Ccircle cx='10' cy='70' r='3'/%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .contato-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .contato-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .contato-left h2 em { color: var(--gold-light); }
+
+    .contato-left p {
+      font-size: 1rem;
+      color: rgba(250,246,239,.65);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contato-info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9375rem;
+      color: rgba(250,246,239,.7);
+      margin-bottom: 0.875rem;
+    }
+    .contato-info-item svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Formulário */
+    .form-card {
+      background: rgba(250,246,239,.07);
+      border: 1px solid rgba(250,246,239,.1);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-grid .form-group.full { grid-column: 1 / -1; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(250,246,239,.5);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(250,246,239,.08);
+      border: 1.5px solid rgba(250,246,239,.15);
+      border-radius: var(--radius-sm);
+      color: var(--cream);
+      font-size: 0.9375rem;
+      padding: 12px 14px;
+      transition: border-color 200ms, background 200ms;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(250,246,239,.3); }
+    .form-group select option { background: var(--brown-dark); color: var(--cream); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(250,246,239,.1);
+    }
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error { border-color: #E05555; }
+    .form-error-msg {
+      font-size: 0.75rem;
+      color: #E07070;
+      display: none;
+    }
+    .form-error-msg.visible { display: block; }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(212,160,23,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--gold-light);
+    }
+    .form-success h4 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .form-success p { color: rgba(250,246,239,.65); font-size: 0.9375rem; }
+
+    /* ============================================================
+       FOOTER — 6.12
+    ============================================================ */
+    #footer {
+      background: var(--ink);
+      color: rgba(250,246,239,.6);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand img {
+      height: 44px;
+      width: auto;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      /* A logo é JPEG com fundo bege/creme — aplica filtro para adaptar ao fundo escuro */
+      opacity: 0.9;
+      mix-blend-mode: lighten;
+    }
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: rgba(250,246,239,.45);
+      line-height: 1.6;
+      max-width: 240px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(250,246,239,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250,246,239,.5);
+      transition: background 200ms, color 200ms;
+    }
+    .footer-social a:hover {
+      background: var(--gold);
+      color: var(--brown-dark);
+    }
+    .footer-social a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .footer-col h5 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250,246,239,.35);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(250,246,239,.55);
+      transition: color 200ms;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links a:focus-visible { outline: 2px solid var(--gold); border-radius: 2px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(250,246,239,.08);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: rgba(250,246,239,.3);
+    }
+
+    /* ============================================================
+       BOTÃO FLUTUANTE WHATSAPP
+    ============================================================ */
+    #whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      border-radius: var(--radius-pill);
+      padding: 14px 20px 14px 16px;
+      box-shadow: 0 8px 32px rgba(37,211,102,.35);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 300ms, transform 300ms, box-shadow 200ms;
+    }
+    #whatsapp-float.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #whatsapp-float:hover {
+      box-shadow: 0 12px 40px rgba(37,211,102,.5);
+      transform: translateY(-2px);
+    }
+    #whatsapp-float:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .wf-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      animation: pulse-wf 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-wf {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL — estados iniciais (JS ativa)
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* ============================================================
+       RESPONSIVIDADE
+    ============================================================ */
+
+    /* ≤ 1024px */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-text { max-width: 100%; }
+      .hero-visual { justify-content: center; }
+      .hero-img-main { max-width: 380px; }
+      .hero-img-secondary { left: calc(50% - 280px); }
+      .hero-badge { right: calc(50% - 240px); }
+
+      .calc-wrapper { grid-template-columns: 1fr; }
+      .calc-result { position: static; }
+
+      .contato-inner { grid-template-columns: 1fr; }
+
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+
+      .refeicoes-grid { grid-template-columns: repeat(2, 1fr); }
+      .processo-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .processo-connector { display: none; }
+      .depoimentos-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ≤ 768px */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .servicos-grid { grid-template-columns: 1fr; }
+      .diferenciais-grid { grid-template-columns: 1fr; }
+      .depoimentos-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .form-group.full { grid-column: 1; }
+
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+      .lightbox-close { top: 8px; right: 8px; }
+
+      #whatsapp-float span { display: none; }
+      #whatsapp-float { padding: 14px; border-radius: 50%; }
+    }
+
+    /* ≤ 640px */
+    @media (max-width: 640px) {
+      .hero-img-secondary { display: none; }
+      .hero-badge { display: none; }
+      .refeicoes-grid { grid-template-columns: 1fr 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .check-grid { grid-template-columns: 1fr; }
+      .credibilidade-items { flex-direction: column; gap: 1rem; }
+      .cred-divider { display: none; }
+    }
+
+    /* ≤ 400px */
+    @media (max-width: 400px) {
+      .galeria-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       PREFERS-REDUCED-MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ============================================================
+       UTILITÁRIOS
+    ============================================================ */
+    .text-gold { color: var(--gold); }
+    .text-center { text-align: center; }
+    .mt-sm { margin-top: var(--space-sm); }
+    .mt-md { margin-top: var(--space-md); }
+
+    /* Gold line accent (fino, em seções específicas) */
+    .gold-line {
+      display: inline-block;
+      width: 36px;
+      height: 2px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR — 6.0
+  ============================================================ -->
+  <header id="navbar" role="banner">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Navegação principal">
+        <!-- Logo -->
+        <a href="#hero" class="nav-logo" aria-label="Grupo Lalílu's — início">
+          <img
+            src="./Aumente_a_qualiade_de_ssa_202606221156.jpeg"
+            alt="Grupo Lalílu's"
+            width="120"
+            height="48"
+            style="height:48px;width:auto;border-radius:6px;"
+          />
+        </a>
+
+        <!-- Links desktop -->
+        <ul class="nav-links" role="list">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#calculadora">Orçamento</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <!-- CTA desktop -->
+        <a id="nav-cta" href="#" class="btn btn-primary nav-cta" aria-label="Pedir orçamento via WhatsApp">
+          <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+          Pedir orçamento
+        </a>
+
+        <!-- Hamburger mobile -->
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Menu mobile" role="navigation">
+    <a href="#servicos" class="drawer-link">Serviços</a>
+    <a href="#como-funciona" class="drawer-link">Como funciona</a>
+    <a href="#galeria" class="drawer-link">Galeria</a>
+    <a href="#calculadora" class="drawer-link">Orçamento</a>
+    <a href="#contato" class="drawer-link">Contato</a>
+    <a href="#" id="drawer-wpp" class="btn btn-primary" style="margin-top:1rem;">
+      <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+      </svg>
+      Pedir orçamento
+    </a>
+  </nav>
+
+  <main>
+    <!-- ============================================================
+         HERO — 6.1
+    ============================================================ -->
+    <section id="hero" aria-label="Apresentação principal">
+      <div class="container">
+        <div class="hero-inner">
+          <!-- Texto -->
+          <div class="hero-text">
+            <p class="hero-overline overline" id="hero-overline">
+              <span></span>
+              Alimentação Coletiva Empresarial
+            </p>
+
+            <h1 class="hero-headline" id="hero-headline">
+              Alimentação que<br />
+              <em>cuida</em> de quem<br />
+              move a sua empresa.
+            </h1>
+
+            <p class="hero-sub" id="hero-sub">
+              Refeições equilibradas, seguras e saborosas — produzidas na nossa cozinha central e entregues no formato ideal para o seu time.
+            </p>
+
+            <div class="hero-ctas" id="hero-ctas">
+              <a href="#" id="hero-wpp" class="btn btn-primary">
+                <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                </svg>
+                Pedir orçamento
+              </a>
+              <a href="#servicos" class="btn btn-outline-light">Ver serviços</a>
+            </div>
+
+            <div class="hero-microproofs" id="hero-proofs">
+              <div class="microproof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Cardápios balanceados
+              </div>
+              <div class="microproof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Segurança alimentar
+              </div>
+              <div class="microproof-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Equipe treinada
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual -->
+          <div class="hero-visual" id="hero-visual">
+            <!-- Foto principal -->
+            <div class="hero-img-main">
+              <img
+                src="./Quentinha 2.jpeg"
+                alt="Quentinhas do Grupo Lalílu's — refeições completas em tigelas brancas com frango assado, farofa, macarrão e legumes"
+                width="420"
+                height="560"
+                loading="eager"
+              />
+            </div>
+            <!-- Foto secundária sobreposta -->
+            <div class="hero-img-secondary">
+              <img
+                src="./Comida 1 self.jpeg"
+                alt="Buffet self-service com variedade de pratos quentes e saladas"
+                width="240"
+                height="300"
+                loading="eager"
+              />
+            </div>
+            <!-- Badge flutuante -->
+            <div class="hero-badge" aria-hidden="true">
+              Quentinhas<br />& Self-Service
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAIXA DE CREDIBILIDADE — 6.2
+    ============================================================ -->
+    <section id="credibilidade" aria-label="Selos de qualidade">
+      <div class="container">
+        <div class="credibilidade-items">
+          <div class="cred-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Controle higiênico-sanitário
+          </div>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+            Acompanhamento nutricional
+          </div>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Conformidade com a legislação
+          </div>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Atendimento personalizado
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NOSSOS SERVIÇOS — 6.3
+    ============================================================ -->
+    <section id="servicos" class="section section-cream" aria-labelledby="servicos-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Nossos serviços</span>
+          <h2 class="display-2" id="servicos-heading">Dois formatos,<br /><em style="font-style:italic;color:var(--brown);">uma só qualidade</em></h2>
+          <p>Escolha o modelo que melhor se adapta à estrutura da sua empresa — ou combine os dois.</p>
+        </header>
+
+        <div class="servicos-grid">
+          <!-- Quentinhas -->
+          <article class="servico-card reveal">
+            <div class="servico-img">
+              <img
+                src="./Quentinha 3.jpeg"
+                alt="Quentinhas do Grupo Lalílu's: refeições completas em tigelas brancas com frango grelhado, beterraba, purê e legumes"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+              </div>
+              <h3>Quentinhas</h3>
+              <p>Refeições completas produzidas na nossa cozinha central e transportadas com segurança até a sua empresa, prontas para servir. Praticidade e sabor sem abrir mão do cuidado.</p>
+              <a href="#calculadora" class="btn btn-secondary" data-formato="quentinhas" id="cta-quentinhas">Quero esse formato</a>
+            </div>
+          </article>
+
+          <!-- Self-Service -->
+          <article class="servico-card reveal">
+            <div class="servico-img">
+              <img
+                src="./Comida 2 Self.jpeg"
+                alt="Buffet self-service montado na empresa: balcão de inox com variedade de pratos quentes e opções de saladas"
+                width="600"
+                height="450"
+                loading="lazy"
+              />
+            </div>
+            <div class="servico-body">
+              <div class="servico-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              </div>
+              <h3>Self-Service no Local</h3>
+              <p>Buffet montado no local da empresa, com variedade de pratos quentes, saladas e acompanhamentos servidos diariamente. A experiência do restaurante no ambiente da sua empresa.</p>
+              <a href="#calculadora" class="btn btn-secondary" data-formato="self-service" id="cta-self">Quero esse formato</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         REFEIÇÕES PARA TODO O DIA — 6.4
+    ============================================================ -->
+    <section id="refeicoes" class="section section-white" aria-labelledby="refeicoes-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Cobertura completa</span>
+          <h2 class="display-2" id="refeicoes-heading">Refeições para<br />todo o dia</h2>
+          <p>Do desjejum ao jantar, cuidamos de todos os turnos da sua equipe.</p>
+        </header>
+
+        <div class="refeicoes-grid">
+          <div class="refeicao-card reveal">
+            <div class="refeicao-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </div>
+            <h4>Desjejum</h4>
+            <p>Energia para começar bem o dia, com opções nutritivas e saborosas para o turno da manhã.</p>
+          </div>
+
+          <div class="refeicao-card reveal">
+            <div class="refeicao-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <h4>Almoço</h4>
+            <p>Refeição principal completa e balanceada, com proteínas, carboidratos, saladas e acompanhamentos.</p>
+          </div>
+
+          <div class="refeicao-card reveal">
+            <div class="refeicao-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h4>Kit Lanche</h4>
+            <p>Opção prática para intervalos e turnos intermediários, mantendo a disposição e o foco da equipe.</p>
+          </div>
+
+          <div class="refeicao-card reveal">
+            <div class="refeicao-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <h4>Jantar</h4>
+            <p>Refeição noturna equilibrada para equipes que trabalham no turno da noite, com a mesma qualidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COMO FUNCIONA — 6.5
+    ============================================================ -->
+    <section id="como-funciona" class="section section-cream-2" aria-labelledby="processo-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Processo</span>
+          <h2 class="display-2" id="processo-heading">Como funciona</h2>
+          <p>Da nossa cozinha até a mesa da sua equipe — com rigor técnico em cada etapa.</p>
+        </header>
+
+        <div class="processo-grid">
+          <!-- Linha conectora animada -->
+          <div class="processo-connector" aria-hidden="true">
+            <div class="processo-connector-fill" id="processo-fill"></div>
+          </div>
+
+          <div class="processo-step reveal">
+            <div class="processo-num">
+              <span class="processo-num-label">01</span>
+            </div>
+            <h3>Cozinha Central</h3>
+            <p>Refeições preparadas com padrões técnicos rigorosos, ingredientes frescos e controle higiênico-sanitário em cada etapa.</p>
+          </div>
+
+          <div class="processo-step reveal">
+            <div class="processo-num">
+              <span class="processo-num-label">02</span>
+            </div>
+            <h3>Transporte</h3>
+            <p>Entrega segura e pontual até a sua empresa, mantendo a temperatura adequada e a integridade das refeições.</p>
+          </div>
+
+          <div class="processo-step reveal">
+            <div class="processo-num">
+              <span class="processo-num-label">03</span>
+            </div>
+            <h3>Na Empresa</h3>
+            <p>Servido em quentinhas individuais ou em buffet self-service montado no local, conforme o formato contratado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GALERIA — 6.6
+    ============================================================ -->
+    <section id="galeria" class="section section-white" aria-labelledby="galeria-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Portfólio</span>
+          <h2 class="display-2" id="galeria-heading">Nossas refeições</h2>
+          <p>Cada detalhe importa — da preparação à apresentação.</p>
+        </header>
+
+        <!-- Filtros -->
+        <div class="galeria-filters" role="group" aria-label="Filtrar galeria por categoria">
+          <button class="galeria-filter-btn active" data-filter="todos" id="filter-todos">Tudo</button>
+          <button class="galeria-filter-btn" data-filter="quentinhas" id="filter-quentinhas">Quentinhas</button>
+          <button class="galeria-filter-btn" data-filter="self-service" id="filter-self">Self-Service</button>
+        </div>
+
+        <!-- Grid -->
+        <div class="galeria-grid" id="galeria-grid" role="list">
+          <div class="galeria-item" data-categoria="quentinhas" role="listitem" tabindex="0" aria-label="Galeria: quentinhas com frango e farofa — clique para ampliar">
+            <img src="./Quentinha 1.jpeg" alt="Quentinhas com frango grelhado, feijão, farofa e legumes coloridos" loading="lazy" width="400" height="533" />
+            <div class="galeria-overlay" aria-hidden="true"><span class="galeria-overlay-label">Quentinhas</span></div>
+          </div>
+          <div class="galeria-item" data-categoria="quentinhas" role="listitem" tabindex="0" aria-label="Galeria: quentinhas com frango assado — clique para ampliar">
+            <img src="./Quentinha 2.jpeg" alt="Conjunto de quentinhas com frango assado, salsinha, macarrão parafuso e legumes" loading="lazy" width="400" height="533" />
+            <div class="galeria-overlay" aria-hidden="true"><span class="galeria-overlay-label">Quentinhas</span></div>
+          </div>
+          <div class="galeria-item" data-categoria="quentinhas" role="listitem" tabindex="0" aria-label="Galeria: quentinhas com frango grelhado e beterraba — clique para ampliar">
+            <img src="./Quentinha 3.jpeg" alt="Quentinhas com frango grelhado gratinado, beterraba, purê e farofa" loading="lazy" width="400" height="533" />
+            <div class="galeria-overlay" aria-hidden="true"><span class="galeria-overlay-label">Quentinhas</span></div>
+          </div>
+          <div class="galeria-item" data-categoria="self-service" role="listitem" tabindex="0" aria-label="Galeria: buffet self-service com variedade — clique para ampliar">
+            <img src="./Comida 1 self.jpeg" alt="Buffet self-service: balcão de inox com pratos quentes variados, saladas e proteínas" loading="lazy" width="400" height="533" />
+            <div class="galeria-overlay" aria-hidden="true"><span class="galeria-overlay-label">Self-Service</span></div>
+          </div>
+          <div class="galeria-item" data-categoria="self-service" role="listitem" tabindex="0" aria-label="Galeria: buffet com massas e proteínas — clique para ampliar">
+            <img src="./Comida 2 Self.jpeg" alt="Balcão de buffet self-service com massas, frango ao molho, lasanha e acompanhamentos" loading="lazy" width="400" height="533" />
+            <div class="galeria-overlay" aria-hidden="true"><span class="galeria-overlay-label">Self-Service</span></div>
+          </div>
+          <!-- Placeholder para eventual 6ª foto -->
+          <!-- <div class="galeria-item" data-categoria="quentinhas" role="listitem" tabindex="0">
+            TODO: asset real — adicionar 6ª foto
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização de imagem ampliada" aria-live="polite">
+      <div class="lightbox-inner">
+        <img id="lightbox-img" src="" alt="" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <button class="lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="lightbox-next" id="lightbox-next" aria-label="Próxima imagem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         DIFERENCIAIS — 6.7
+    ============================================================ -->
+    <section id="diferenciais" class="section section-cream" aria-labelledby="diferenciais-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Por que a gente</span>
+          <h2 class="display-2" id="diferenciais-heading">Nossos diferenciais</h2>
+          <p>Comprometimento com a qualidade em cada detalhe do serviço.</p>
+        </header>
+
+        <div class="diferenciais-grid">
+          <div class="diferencial-card reveal">
+            <div class="diferencial-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div class="diferencial-body">
+              <h4>Acompanhamento Nutricional</h4>
+              <p>Cardápios balanceados e variados, elaborados com foco nas necessidades do público atendido — saúde e sabor sem escolher um.</p>
+            </div>
+          </div>
+
+          <div class="diferencial-card reveal">
+            <div class="diferencial-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="diferencial-body">
+              <h4>Segurança Alimentar</h4>
+              <p>Controle higiênico-sanitário rigoroso e boas práticas de manipulação em todas as etapas, conforme a legislação vigente.</p>
+            </div>
+          </div>
+
+          <div class="diferencial-card reveal">
+            <div class="diferencial-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="diferencial-body">
+              <h4>Equipe Treinada</h4>
+              <p>Profissionais comprometidos com a excelência no atendimento, capacitados para garantir a qualidade de cada refeição entregue.</p>
+            </div>
+          </div>
+
+          <div class="diferencial-card reveal">
+            <div class="diferencial-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </div>
+            <div class="diferencial-body">
+              <h4>Flexibilidade</h4>
+              <p>Adequação ao perfil e à demanda específica de cada empresa — do número de refeições ao formato de serviço mais conveniente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CALCULADORA DE ORÇAMENTO — 6.8
+    ============================================================ -->
+    <section id="calculadora" class="section" style="background:var(--brown-dark);" aria-labelledby="calc-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline" style="color:var(--gold);">Dimensione sua demanda</span>
+          <h2 class="display-2" id="calc-heading" style="color:var(--cream);">Calculadora de<br /><em style="color:var(--gold-light);font-style:italic;">volume estimado</em></h2>
+          <p style="color:rgba(250,246,239,.65);">Configure os parâmetros e receba uma proposta personalizada no WhatsApp.</p>
+        </header>
+
+        <div class="calc-wrapper">
+          <!-- Inputs -->
+          <div class="calc-inputs">
+            <!-- Formato -->
+            <div class="calc-group">
+              <label for="calc-formato">Formato de serviço</label>
+              <div class="seg-control" role="group" aria-label="Escolha o formato">
+                <button class="seg-btn active" data-calc="formato" data-value="Quentinhas" id="seg-quentinhas">Quentinhas</button>
+                <button class="seg-btn" data-calc="formato" data-value="Self-Service" id="seg-self">Self-Service</button>
+                <button class="seg-btn" data-calc="formato" data-value="Ambos" id="seg-ambos">Ambos</button>
+              </div>
+            </div>
+
+            <!-- Refeições -->
+            <div class="calc-group">
+              <label>Refeições por dia</label>
+              <div class="check-grid" role="group" aria-label="Selecione as refeições">
+                <label class="check-label checked" for="ck-desjejum" id="lbl-desjejum">
+                  <input type="checkbox" id="ck-desjejum" name="refeicao" value="Desjejum" checked />
+                  <span class="check-box">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Desjejum
+                </label>
+                <label class="check-label checked" for="ck-almoco" id="lbl-almoco">
+                  <input type="checkbox" id="ck-almoco" name="refeicao" value="Almoço" checked />
+                  <span class="check-box">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Almoço
+                </label>
+                <label class="check-label" for="ck-lanche" id="lbl-lanche">
+                  <input type="checkbox" id="ck-lanche" name="refeicao" value="Kit Lanche" />
+                  <span class="check-box">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Kit Lanche
+                </label>
+                <label class="check-label" for="ck-jantar" id="lbl-jantar">
+                  <input type="checkbox" id="ck-jantar" name="refeicao" value="Jantar" />
+                  <span class="check-box">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  Jantar
+                </label>
+              </div>
+            </div>
+
+            <!-- Colaboradores -->
+            <div class="calc-group">
+              <label for="slider-colaboradores">Número de colaboradores</label>
+              <div class="range-wrapper">
+                <div class="range-values">
+                  <span>10</span>
+                  <span>500+</span>
+                </div>
+                <input type="range" id="slider-colaboradores" min="10" max="500" value="50" step="5" aria-valuemin="10" aria-valuemax="500" aria-valuenow="50" aria-valuetext="50 colaboradores" />
+                <div class="range-current" id="range-display">50</div>
+              </div>
+            </div>
+
+            <!-- Dias por semana -->
+            <div class="calc-group">
+              <label>Dias por semana</label>
+              <div class="seg-control" role="group" aria-label="Escolha os dias por semana">
+                <button class="seg-btn" data-calc="dias" data-value="5" id="seg-5d">5 dias</button>
+                <button class="seg-btn active" data-calc="dias" data-value="6" id="seg-6d">6 dias</button>
+                <button class="seg-btn" data-calc="dias" data-value="7" id="seg-7d">7 dias</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resultado -->
+          <div class="calc-result" role="region" aria-label="Resultado da estimativa" aria-live="polite">
+            <p class="calc-result-title">Estimativa de volume mensal</p>
+            <div class="calc-number" id="calc-numero">0</div>
+            <p class="calc-label">refeições / mês</p>
+            <span class="calc-porte-label porte-pequeno" id="calc-porte">Pequeno volume</span>
+
+            <div class="calc-summary" id="calc-summary">
+              <strong>Formato:</strong> Quentinhas<br />
+              <strong>Refeições:</strong> Desjejum, Almoço<br />
+              <strong>Colaboradores:</strong> 50<br />
+              <strong>Dias/semana:</strong> 6
+            </div>
+
+            <p class="calc-microcopy">Estimativa para dimensionar sua demanda. O valor final é definido em proposta personalizada, de acordo com as especificidades do seu contrato.</p>
+
+            <a href="#" id="calc-wpp-btn" class="btn btn-primary" style="width:100%;justify-content:center;" aria-label="Solicitar proposta personalizada via WhatsApp">
+              <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+              </svg>
+              Receber proposta personalizada
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DEPOIMENTOS — 6.9
+         TODO: Substituir os placeholders por depoimentos reais
+    ============================================================ -->
+    <section id="depoimentos" class="section section-cream-2" aria-labelledby="depoimentos-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Quem confia em nós</span>
+          <h2 class="display-2" id="depoimentos-heading">O que dizem<br /><em style="font-style:italic;color:var(--brown);">nossos clientes</em></h2>
+        </header>
+
+        <!-- TODO: Substituir os três cards abaixo por depoimentos reais -->
+        <div class="depoimentos-grid">
+          <article class="depoimento-card reveal">
+            <span class="depoimento-aspas" aria-hidden="true">"</span>
+            <!-- TODO: DEPOIMENTO — substituir texto, nome, cargo e empresa pelo real -->
+            <p class="depoimento-texto">"A qualidade das refeições superou nossas expectativas. Nossos colaboradores ficaram muito satisfeitos com o sabor e a variedade dos pratos."</p>
+            <div class="depoimento-autor">
+              <div class="depoimento-avatar" aria-hidden="true">A</div>
+              <div>
+                <!-- TODO: DEPOIMENTO — substituir nome e cargo -->
+                <p class="depoimento-nome">[Nome do Cliente]</p>
+                <p class="depoimento-cargo">[Cargo] · [Empresa]</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="depoimento-card reveal">
+            <span class="depoimento-aspas" aria-hidden="true">"</span>
+            <!-- TODO: DEPOIMENTO — substituir texto, nome, cargo e empresa pelo real -->
+            <p class="depoimento-texto">"Pontualidade e comprometimento em cada entrega. O buffet self-service transformou a experiência de almoço da nossa equipe."</p>
+            <div class="depoimento-autor">
+              <div class="depoimento-avatar" aria-hidden="true">B</div>
+              <div>
+                <!-- TODO: DEPOIMENTO — substituir nome e cargo -->
+                <p class="depoimento-nome">[Nome do Cliente]</p>
+                <p class="depoimento-cargo">[Cargo] · [Empresa]</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="depoimento-card reveal">
+            <span class="depoimento-aspas" aria-hidden="true">"</span>
+            <!-- TODO: DEPOIMENTO — substituir texto, nome, cargo e empresa pelo real -->
+            <p class="depoimento-texto">"Profissionalismo e cuidado com a alimentação dos nossos funcionários. Recomendo sem hesitar para qualquer empresa que valorize sua equipe."</p>
+            <div class="depoimento-autor">
+              <div class="depoimento-avatar" aria-hidden="true">C</div>
+              <div>
+                <!-- TODO: DEPOIMENTO — substituir nome e cargo -->
+                <p class="depoimento-nome">[Nome do Cliente]</p>
+                <p class="depoimento-cargo">[Cargo] · [Empresa]</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ — 6.10
+    ============================================================ -->
+    <section id="faq" class="section section-white" aria-labelledby="faq-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="overline">Dúvidas frequentes</span>
+          <h2 class="display-2" id="faq-heading">Perguntas &<br />respostas</h2>
+        </header>
+
+        <div class="faq-list" role="list">
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+              Vocês atendem empresas de qual porte?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq-answer-inner">
+                Atendemos empresas de todos os portes, de pequenas e médias empresas (PMEs) a grandes corporações. Nosso modelo é flexível e se adapta ao volume de colaboradores e à estrutura de cada cliente, desde poucas dezenas até centenas de refeições por dia.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+              Qual a diferença entre quentinhas e self-service?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq-answer-inner">
+                As <strong>quentinhas</strong> são refeições individuais completas, produzidas na nossa cozinha central e entregues prontas para consumo — ideal para empresas sem estrutura de refeitório. O <strong>self-service</strong> é um buffet montado diretamente no local da empresa, com variedade de pratos quentes, saladas e acompanhamentos para os colaboradores se servirem — recomendado para equipes maiores ou empresas com espaço para refeitório.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+              Como funciona a entrega e em quais regiões vocês atendem?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="faq-answer-inner">
+                <!-- TODO: preencher com as regiões de atendimento reais -->
+                A entrega é realizada diariamente no horário combinado com a sua empresa, garantindo pontualidade e a temperatura adequada das refeições. Entre em contato para verificar se sua região está dentro da nossa área de cobertura.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+              Os cardápios têm acompanhamento nutricional?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="faq-answer-inner">
+                Sim. Nossos cardápios são elaborados com foco em equilíbrio nutricional, variando proteínas, carboidratos, vegetais e acompanhamentos para garantir refeições completas. A diversidade do cardápio semanal assegura que seus colaboradores tenham uma alimentação saudável e prazerosa no dia a dia.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+              Como são garantidas a higiene e a segurança alimentar?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div class="faq-answer-inner">
+                Operamos com controle higiênico-sanitário rigoroso em todas as etapas: seleção de ingredientes, preparo, armazenamento e transporte. Nossa equipe é treinada nas boas práticas de manipulação de alimentos conforme a legislação sanitária vigente (RDC nº 216/2004 da Anvisa), garantindo segurança e qualidade em cada refeição.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+              Como solicito uma proposta?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6">
+              <div class="faq-answer-inner">
+                É simples: use nossa calculadora acima para dimensionar sua demanda e envie os dados diretamente pelo WhatsApp, ou preencha o formulário de contato abaixo. Retornamos com uma proposta personalizada em até 24 horas úteis.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA FINAL + FORMULÁRIO — 6.11
+    ============================================================ -->
+    <section id="contato" class="section" aria-labelledby="contato-heading">
+      <div class="container">
+        <div class="contato-inner">
+          <!-- Esquerda -->
+          <div class="contato-left">
+            <span class="overline" style="color:var(--gold);margin-bottom:1rem;display:block;">Fale conosco</span>
+            <h2 id="contato-heading">
+              Vamos cuidar da<br />alimentação da<br /><em>sua equipe?</em>
+            </h2>
+            <p>Apresentamos uma proposta personalizada de acordo com as necessidades da sua empresa. Sem compromisso.</p>
+
+            <!-- TODO: preencher com contatos reais -->
+            <div class="contato-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.64 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <!-- TODO: número real -->
+              (00) 00000-0000
+            </div>
+            <div class="contato-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <!-- TODO: e-mail real -->
+              contato@grupolalilus.com.br
+            </div>
+            <div class="contato-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <!-- TODO: endereço/cidade real -->
+              [Cidade / Estado]
+            </div>
+
+            <div style="margin-top:2rem;">
+              <a href="#" id="contato-wpp-direto" class="btn btn-primary">
+                <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                </svg>
+                Falar no WhatsApp agora
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulário -->
+          <div class="form-card">
+            <!-- Estado de sucesso (oculto inicialmente) -->
+            <div class="form-success" id="form-success" aria-live="polite">
+              <div class="form-success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h4>Mensagem recebida!</h4>
+              <p>Retornaremos em breve com uma proposta personalizada para a sua empresa.</p>
+            </div>
+
+            <!-- Formulário -->
+            <form id="contato-form" novalidate aria-label="Formulário de contato">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="f-nome">Nome</label>
+                  <input type="text" id="f-nome" name="nome" placeholder="Seu nome" required autocomplete="name" />
+                  <span class="form-error-msg" id="err-nome">Informe seu nome.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-empresa">Empresa</label>
+                  <input type="text" id="f-empresa" name="empresa" placeholder="Nome da empresa" required autocomplete="organization" />
+                  <span class="form-error-msg" id="err-empresa">Informe o nome da empresa.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-email">E-mail</label>
+                  <input type="email" id="f-email" name="email" placeholder="email@empresa.com" required autocomplete="email" />
+                  <span class="form-error-msg" id="err-email">Informe um e-mail válido.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-tel">Telefone / WhatsApp</label>
+                  <input type="tel" id="f-tel" name="telefone" placeholder="(00) 00000-0000" required autocomplete="tel" />
+                  <span class="form-error-msg" id="err-tel">Informe um telefone válido.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-colaboradores">Nº de colaboradores (aprox.)</label>
+                  <input type="number" id="f-colaboradores" name="colaboradores" placeholder="Ex.: 50" min="1" required />
+                  <span class="form-error-msg" id="err-colab">Informe o número de colaboradores.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-formato">Formato de interesse</label>
+                  <select id="f-formato" name="formato" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="Quentinhas">Quentinhas</option>
+                    <option value="Self-Service">Self-Service no Local</option>
+                    <option value="Ambos">Ambos os formatos</option>
+                    <option value="Ainda não sei">Ainda não sei</option>
+                  </select>
+                  <span class="form-error-msg" id="err-formato">Selecione um formato.</span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="f-msg">Mensagem (opcional)</label>
+                  <textarea id="f-msg" name="mensagem" placeholder="Conte um pouco sobre a sua demanda..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="form-submit">Enviar contato</button>
+                <a href="#" id="form-wpp" class="btn btn-outline-light" aria-label="Ou falar via WhatsApp">
+                  <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                  </svg>
+                  Falar no WhatsApp
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ============================================================
+       FOOTER — 6.12
+  ============================================================ -->
+  <footer id="footer" aria-label="Rodapé">
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <img
+            src="./Aumente_a_qualiade_de_ssa_202606221156.jpeg"
+            alt="Grupo Lalílu's"
+            width="120"
+            height="44"
+            style="height:44px;width:auto;border-radius:6px;"
+          />
+          <p class="footer-tagline">Alimentação Coletiva Empresarial — Quentinhas e self-service com qualidade e segurança para a sua equipe.</p>
+          <!-- TODO: preencher links das redes sociais reais -->
+          <div class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram do Grupo Lalílu's">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook do Grupo Lalílu's">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" id="footer-wpp" aria-label="WhatsApp do Grupo Lalílu's">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navegação -->
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <nav class="footer-links" aria-label="Links de navegação do footer">
+            <a href="#servicos">Serviços</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+
+        <!-- Serviços -->
+        <div class="footer-col">
+          <h5>Serviços</h5>
+          <nav class="footer-links" aria-label="Links de serviços do footer">
+            <a href="#calculadora">Quentinhas</a>
+            <a href="#calculadora">Self-Service</a>
+            <a href="#refeicoes">Desjejum</a>
+            <a href="#refeicoes">Almoço</a>
+            <a href="#refeicoes">Jantar</a>
+          </nav>
+        </div>
+
+        <!-- Contato -->
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <nav class="footer-links" aria-label="Informações de contato do footer">
+            <!-- TODO: preencher com dados reais -->
+            <a href="tel:+5500000000000">(00) 00000-0000</a>
+            <a href="mailto:contato@grupolalilus.com.br">contato@grupolalilus.com.br</a>
+            <a href="#contato">Formulário de contato</a>
+            <a href="#calculadora">Calculadora de orçamento</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © <span id="footer-year"></span> Grupo Lalílu's. Todos os direitos reservados.
+        </p>
+        <p class="footer-copy">Alimentação Coletiva Empresarial</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BOTÃO FLUTUANTE WHATSAPP
+  ============================================================ -->
+  <a href="#" id="whatsapp-float" aria-label="Falar com o Grupo Lalílu's pelo WhatsApp">
+    <svg class="wf-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.558 4.117 1.533 5.844L.062 23.938l6.271-1.648A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.851 0-3.588-.483-5.102-1.328l-.365-.215-3.724.978.994-3.631-.237-.374A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+    <span>Falar no WhatsApp</span>
+  </a>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — Vanilla ES6+
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* ============================================================
+       CONFIGURAÇÃO GLOBAL — altere apenas aqui
+    ============================================================ */
+    // TODO: substitua pelo número real no formato 55DDNNNNNNNNN
+    const WHATSAPP = '5500000000000'; // TODO: número real
+
+    /* ============================================================
+       HELPER: gerar link WhatsApp
+    ============================================================ */
+    function wppLink(msg) {
+      return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    const MSG_PADRAO = 'Olá, Grupo Lalílu\'s! Gostaria de receber uma proposta de alimentação para a minha empresa.';
+
+    /* ============================================================
+       SMOOTH SCROLL — Lenis
+       Desativado automaticamente se prefers-reduced-motion
+    ============================================================ */
+    let lenis;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initLenis() {
+      if (reducedMotion || typeof Lenis === 'undefined') return;
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      });
+
+      // Integração Lenis + GSAP ScrollTrigger
+      if (typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+    }
+
+    /* ============================================================
+       NAVBAR — scroll solid
+    ============================================================ */
+    function initNavbar() {
+      const navbar = document.getElementById('navbar');
+      const heroEl = document.getElementById('hero');
+
+      function updateNav() {
+        if (window.scrollY > 60) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateNav, { passive: true });
+      updateNav();
+
+      // Botão flutuante WhatsApp: aparece após hero
+      const wppFloat = document.getElementById('whatsapp-float');
+      const heroHeight = heroEl ? heroEl.offsetHeight : 600;
+
+      function updateFloatBtn() {
+        if (window.scrollY > heroHeight * 0.6) {
+          wppFloat.classList.add('visible');
+        } else {
+          wppFloat.classList.remove('visible');
+        }
+      }
+      window.addEventListener('scroll', updateFloatBtn, { passive: true });
+    }
+
+    /* ============================================================
+       MENU HAMBURGER — mobile drawer
+    ============================================================ */
+    function initHamburger() {
+      const btn = document.getElementById('nav-hamburger');
+      const drawer = document.getElementById('nav-drawer');
+      const drawerLinks = drawer.querySelectorAll('a');
+      let isOpen = false;
+
+      function toggleMenu() {
+        isOpen = !isOpen;
+        btn.classList.toggle('open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen);
+        drawer.classList.toggle('open', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      btn.addEventListener('click', toggleMenu);
+
+      drawerLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (isOpen) toggleMenu();
+        });
+      });
+
+      // Fechar com Esc
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && isOpen) toggleMenu();
+      });
+    }
+
+    /* ============================================================
+       SCROLL REVEAL — GSAP ScrollTrigger
+    ============================================================ */
+    function initScrollReveal() {
+      if (reducedMotion) {
+        // Garante que tudo é visível sem animação
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.style.opacity = 1;
+          el.style.transform = 'none';
+        });
+        return;
+      }
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Reveal genérico de elementos com classe .reveal
+      const groups = {};
+      document.querySelectorAll('.reveal').forEach(el => {
+        const parent = el.parentElement;
+        if (!groups[parent]) groups[parent] = [];
+        groups[parent].push(el);
+      });
+
+      Object.values(groups).forEach(els => {
+        gsap.fromTo(els,
+          { opacity: 0, y: 22 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: els[0],
+              start: 'top 88%',
+              once: true,
+            }
+          }
+        );
+      });
+
+      // Conector do processo
+      const fill = document.getElementById('processo-fill');
+      if (fill) {
+        ScrollTrigger.create({
+          trigger: '#como-funciona',
+          start: 'top 60%',
+          once: true,
+          onEnter: () => fill.classList.add('animated'),
+        });
+      }
+    }
+
+    /* ============================================================
+       HERO ANIMATION — GSAP timeline no load
+    ============================================================ */
+    function initHeroAnimation() {
+      if (reducedMotion || typeof gsap === 'undefined') {
+        // Torna tudo visível sem animação
+        ['hero-overline','hero-headline','hero-sub','hero-ctas','hero-proofs','hero-visual'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.style.opacity = 1; el.style.transform = 'none'; }
+        });
+        return;
+      }
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      tl.fromTo('#hero-overline',   { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 })
+        .fromTo('#hero-headline',   { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.2')
+        .fromTo('#hero-sub',        { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
+        .fromTo('#hero-ctas',       { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
+        .fromTo('#hero-proofs',     { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
+        .fromTo('#hero-visual',     { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.8 }, '-=0.6');
+    }
+
+    /* ============================================================
+       GALERIA — filtros + lightbox
+    ============================================================ */
+    function initGaleria() {
+      const filterBtns = document.querySelectorAll('.galeria-filter-btn');
+      const items = document.querySelectorAll('.galeria-item');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+      const lbPrev = document.getElementById('lightbox-prev');
+      const lbNext = document.getElementById('lightbox-next');
+
+      let currentIndex = 0;
+      let visibleItems = [...items];
+
+      // Filtros
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+
+          visibleItems = [];
+          items.forEach(item => {
+            const cat = item.dataset.categoria;
+            const show = filter === 'todos' || cat === filter;
+            if (show) {
+              item.classList.remove('hidden');
+              item.style.position = '';
+              item.style.visibility = '';
+              visibleItems.push(item);
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Lightbox: abrir
+      items.forEach((item, idx) => {
+        item.addEventListener('click', () => openLightbox(idx));
+        item.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      function openLightbox(idx) {
+        currentIndex = idx;
+        const img = items[idx].querySelector('img');
+        const label = items[idx].querySelector('.galeria-overlay-label');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCaption.textContent = label ? label.textContent : '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        items[currentIndex].focus();
+      }
+
+      function navigate(dir) {
+        const allVisible = [...items].filter(i => !i.classList.contains('hidden'));
+        const vIdx = allVisible.indexOf(items[currentIndex]);
+        const newVIdx = (vIdx + dir + allVisible.length) % allVisible.length;
+        const newItem = allVisible[newVIdx];
+        currentIndex = [...items].indexOf(newItem);
+        const img = newItem.querySelector('img');
+        const label = newItem.querySelector('.galeria-overlay-label');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCaption.textContent = label ? label.textContent : '';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => navigate(-1));
+      lbNext.addEventListener('click', () => navigate(1));
+
+      // Teclado no lightbox
+      lightbox.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigate(-1);
+        if (e.key === 'ArrowRight') navigate(1);
+      });
+
+      // Fechar clicando fora da imagem
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Trap foco no lightbox
+      lightbox.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const focusable = lightbox.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+    }
+
+    /* ============================================================
+       FAQ — accordion acessível
+    ============================================================ */
+    function initFAQ() {
+      const questions = document.querySelectorAll('.faq-question');
+
+      questions.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const answerId = btn.getAttribute('aria-controls');
+          const answer = document.getElementById(answerId);
+
+          // Fecha todos
+          questions.forEach(b => {
+            b.setAttribute('aria-expanded', 'false');
+            const a = document.getElementById(b.getAttribute('aria-controls'));
+            if (a) a.classList.remove('open');
+          });
+
+          // Abre o clicado (toggle)
+          if (!expanded) {
+            btn.setAttribute('aria-expanded', 'true');
+            answer.classList.add('open');
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       CALCULADORA — estado e reatividade
+    ============================================================ */
+    const calcState = {
+      formato: 'Quentinhas',
+      refeicoes: ['Desjejum', 'Almoço'],
+      colaboradores: 50,
+      dias: 6,
+    };
+
+    let animFrame;
+    let currentDisplayed = 0;
+
+    function calcTotal() {
+      const n = calcState.refeicoes.length;
+      if (n === 0) return 0;
+      return Math.round(n * calcState.colaboradores * calcState.dias * 4.33);
+    }
+
+    function getPorte(total) {
+      if (total < 500)  return { label: 'Pequeno volume', cls: 'porte-pequeno' };
+      if (total < 3000) return { label: 'Médio volume',   cls: 'porte-medio'   };
+      return                  { label: 'Grande volume',   cls: 'porte-grande'  };
+    }
+
+    function animateNumber(target) {
+      if (reducedMotion) {
+        document.getElementById('calc-numero').textContent = target.toLocaleString('pt-BR');
+        currentDisplayed = target;
+        return;
+      }
+      cancelAnimationFrame(animFrame);
+      const start = currentDisplayed;
+      const diff = target - start;
+      const dur = 600; // ms
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / dur, 1);
+        const ease = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        const val = Math.round(start + diff * ease);
+        document.getElementById('calc-numero').textContent = val.toLocaleString('pt-BR');
+        if (progress < 1) {
+          animFrame = requestAnimationFrame(step);
+        } else {
+          currentDisplayed = target;
+        }
+      }
+      animFrame = requestAnimationFrame(step);
+    }
+
+    function buildCalcSummary() {
+      const r = calcState.refeicoes.length ? calcState.refeicoes.join(', ') : '—';
+      return `<strong>Formato:</strong> ${calcState.formato}<br />
+<strong>Refeições:</strong> ${r}<br />
+<strong>Colaboradores:</strong> ${calcState.colaboradores}<br />
+<strong>Dias/semana:</strong> ${calcState.dias}`;
+    }
+
+    function buildCalcWppMsg() {
+      const total = calcTotal();
+      return `Olá, Grupo Lalílu's! Gostaria de receber uma proposta personalizada.\n\nFormato: ${calcState.formato}\nRefeições: ${calcState.refeicoes.join(', ') || '—'}\nColaboradores: ${calcState.colaboradores}\nDias/semana: ${calcState.dias}\nEstimativa: ${total.toLocaleString('pt-BR')} refeições/mês\n\nAguardo o contato. Obrigado!`;
+    }
+
+    function updateCalc() {
+      const total = calcTotal();
+      const porte = getPorte(total);
+
+      animateNumber(total);
+
+      const porteEl = document.getElementById('calc-porte');
+      porteEl.textContent = porte.label;
+      porteEl.className = `calc-porte-label ${porte.cls}`;
+
+      document.getElementById('calc-summary').innerHTML = buildCalcSummary();
+      document.getElementById('calc-wpp-btn').href = wppLink(buildCalcWppMsg());
+    }
+
+    function initCalculadora() {
+      // Segmented controls (formato + dias)
+      document.querySelectorAll('[data-calc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.dataset.calc;
+          const value = btn.dataset.value;
+
+          document.querySelectorAll(`[data-calc="${group}"]`).forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          if (group === 'formato') calcState.formato = value;
+          if (group === 'dias') calcState.dias = parseInt(value);
+
+          updateCalc();
+        });
+      });
+
+      // Checkboxes refeições
+      document.querySelectorAll('[name="refeicao"]').forEach(ck => {
+        const label = ck.closest('.check-label');
+        ck.addEventListener('change', () => {
+          label.classList.toggle('checked', ck.checked);
+          calcState.refeicoes = [...document.querySelectorAll('[name="refeicao"]:checked')].map(c => c.value);
+          updateCalc();
+        });
+        // Clique no label (que não tem for nativo com o check escondido)
+        label.addEventListener('click', e => {
+          if (e.target === ck) return; // já tratado pelo change
+          ck.checked = !ck.checked;
+          label.classList.toggle('checked', ck.checked);
+          calcState.refeicoes = [...document.querySelectorAll('[name="refeicao"]:checked')].map(c => c.value);
+          updateCalc();
+        });
+      });
+
+      // Slider colaboradores
+      const slider = document.getElementById('slider-colaboradores');
+      const display = document.getElementById('range-display');
+      slider.addEventListener('input', () => {
+        const v = parseInt(slider.value);
+        calcState.colaboradores = v;
+        display.textContent = v >= 500 ? '500+' : v;
+        slider.setAttribute('aria-valuenow', v);
+        slider.setAttribute('aria-valuetext', `${v} colaboradores`);
+        updateCalc();
+      });
+
+      // CTAs de formato nos cards de serviço → pré-seleciona formato na calc
+      document.querySelectorAll('[data-formato]').forEach(el => {
+        el.addEventListener('click', e => {
+          const f = el.dataset.formato;
+          const fMap = { 'quentinhas': 'Quentinhas', 'self-service': 'Self-Service' };
+          const fVal = fMap[f];
+          if (fVal) {
+            calcState.formato = fVal;
+            document.querySelectorAll('[data-calc="formato"]').forEach(b => {
+              b.classList.toggle('active', b.dataset.value === fVal);
+            });
+            updateCalc();
+          }
+          // Scroll suave para a calculadora
+          if (lenis) {
+            e.preventDefault();
+            lenis.scrollTo('#calculadora', { offset: -80, duration: 1.2 });
+          }
+        });
+      });
+
+      // Inicializa display
+      updateCalc();
+      currentDisplayed = calcTotal();
+      document.getElementById('calc-numero').textContent = currentDisplayed.toLocaleString('pt-BR');
+    }
+
+    /* ============================================================
+       FORMULÁRIO — validação + envio via WhatsApp / mailto
+    ============================================================ */
+    function initFormulario() {
+      const form = document.getElementById('contato-form');
+      const successEl = document.getElementById('form-success');
+
+      if (!form) return;
+
+      function getVal(id) {
+        return document.getElementById(id)?.value?.trim() || '';
+      }
+
+      function showError(fieldId, errId, show) {
+        const field = document.getElementById(fieldId);
+        const err   = document.getElementById(errId);
+        if (!field || !err) return;
+        field.classList.toggle('error', show);
+        err.classList.toggle('visible', show);
+      }
+
+      function validateForm() {
+        let valid = true;
+
+        const nome = getVal('f-nome');
+        showError('f-nome', 'err-nome', !nome);
+        if (!nome) valid = false;
+
+        const empresa = getVal('f-empresa');
+        showError('f-empresa', 'err-empresa', !empresa);
+        if (!empresa) valid = false;
+
+        const email = getVal('f-email');
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        showError('f-email', 'err-email', !emailOk);
+        if (!emailOk) valid = false;
+
+        const tel = getVal('f-tel');
+        showError('f-tel', 'err-tel', !tel);
+        if (!tel) valid = false;
+
+        const colab = getVal('f-colaboradores');
+        showError('f-colaboradores', 'err-colab', !colab || parseInt(colab) < 1);
+        if (!colab || parseInt(colab) < 1) valid = false;
+
+        const formato = getVal('f-formato');
+        showError('f-formato', 'err-formato', !formato);
+        if (!formato) valid = false;
+
+        return valid;
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const nome = getVal('f-nome');
+        const empresa = getVal('f-empresa');
+        const email = getVal('f-email');
+        const tel = getVal('f-tel');
+        const colab = getVal('f-colaboradores');
+        const formato = getVal('f-formato');
+        const msg = getVal('f-msg');
+
+        // TODO: integrar backend (Formspree, EmailJS ou endpoint próprio)
+        // Por ora, monta WhatsApp como fallback funcional
+        const wppMsg = `Olá, Grupo Lalílu's! Tenho interesse em uma proposta.\n\nNome: ${nome}\nEmpresa: ${empresa}\nE-mail: ${email}\nTelefone: ${tel}\nColaboradores: ${colab}\nFormato: ${formato}${msg ? '\nMensagem: ' + msg : ''}`;
+
+        // Abre WhatsApp
+        window.open(wppLink(wppMsg), '_blank', 'noopener');
+
+        // Estado de sucesso
+        form.style.display = 'none';
+        successEl.classList.add('visible');
+      });
+
+      // Botão WhatsApp direto no formulário
+      const formWpp = document.getElementById('form-wpp');
+      if (formWpp) {
+        formWpp.href = wppLink(MSG_PADRAO);
+      }
+    }
+
+    /* ============================================================
+       LINKS WHATSAPP — centralizar hrefs
+    ============================================================ */
+    function initWppLinks() {
+      const msgPadrao = MSG_PADRAO;
+
+      const ids = ['nav-cta', 'hero-wpp', 'drawer-wpp', 'contato-wpp-direto', 'whatsapp-float', 'footer-wpp'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = wppLink(msgPadrao);
+      });
+    }
+
+    /* ============================================================
+       SMOOTH SCROLL — links âncora (fallback sem Lenis)
+    ============================================================ */
+    function initAnchorScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const href = a.getAttribute('href');
+          if (href === '#' || href === '#!') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(target, { offset: -80, duration: 1.1 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       FOOTER — ano dinâmico
+    ============================================================ */
+    function initFooterYear() {
+      const el = document.getElementById('footer-year');
+      if (el) el.textContent = new Date().getFullYear();
+    }
+
+    /* ============================================================
+       INIT — espera CDNs carregarem
+    ============================================================ */
+    function init() {
+      initFooterYear();
+      initNavbar();
+      initHamburger();
+      initWppLinks();
+      initGaleria();
+      initFAQ();
+      initCalculadora();
+      initFormulario();
+      initAnchorScroll();
+      initHeroAnimation();
+      initScrollReveal();
+      initLenis();
+    }
+
+    // Aguarda DOM + scripts com defer
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        // Pequeno delay para CDNs com defer
+        setTimeout(init, 100);
+      });
+    } else {
+      setTimeout(init, 100);
+    }
+  </script>
+
+</body>
+</html>
